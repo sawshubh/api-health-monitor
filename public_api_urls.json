@@ -1,0 +1,528 @@
+{
+  "dataset_name": "free_public_no_auth_apis",
+  "description": "50 public endpoint checks based on the 20 APIs supplied by the user plus 30 additional public endpoints. Some entries are service-homepage checks where the directory listing did not expose a verified API route; see endpoint_type and notes.",
+  "count": 50,
+  "auth_policy": "No API key or authentication is intended for the listed check URLs. Some entries are marked none_listed where the directory claims no auth but the exact API route was not confirmed.",
+  "apis": [
+    {
+      "id": 1,
+      "name": "Screenshotlayer",
+      "category": "image",
+      "endpoint": "https://screenshotlayer.com/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The directory listing claims no key is needed, but a documented unauthenticated capture endpoint could not be confirmed. This checks the service homepage, not a screenshot API call."
+    },
+    {
+      "id": 2,
+      "name": "4chan API",
+      "category": "forums",
+      "endpoint": "https://a.4cdn.org/boards.json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Returns the board list. Follow 4chan API usage and rate-limit guidance."
+    },
+    {
+      "id": 3,
+      "name": "administrative-divisons-db",
+      "category": "geography",
+      "endpoint": "https://rawcdn.githack.com/kamikazechaser/administrative-divisions-db/master/api/IN.json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "static_json",
+      "notes": "India administrative-division JSON file. This is a hosted static dataset rather than a conventional REST service."
+    },
+    {
+      "id": 4,
+      "name": "CropDen",
+      "category": "utilities",
+      "endpoint": "https://cropden.com/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The directory description did not expose a stable public API route; homepage check only until the provider's endpoint is confirmed."
+    },
+    {
+      "id": 5,
+      "name": "Dog Facts (dukengn)",
+      "category": "animals",
+      "endpoint": "https://dog-facts-api.dukengn.com/api/v1/facts",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Dog facts endpoint; provider availability and route may change."
+    },
+    {
+      "id": 6,
+      "name": "Dog Facts (kinduff)",
+      "category": "animals",
+      "endpoint": "https://dog-api.kinduff.com/api/facts",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Returns dog facts."
+    },
+    {
+      "id": 7,
+      "name": "Econdb",
+      "category": "economics",
+      "endpoint": "https://www.econdb.com/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The listing says public data can be downloaded, but a specific no-auth JSON route was not supplied. Homepage check only."
+    },
+    {
+      "id": 8,
+      "name": "Geek-Jokes",
+      "category": "entertainment",
+      "endpoint": "https://geek-jokes.sameerkumar.website/api?format=json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Returns a random programming/geek joke."
+    },
+    {
+      "id": 9,
+      "name": "Get Started with Web3",
+      "category": "education",
+      "endpoint": "https://getstartedwithweb3.com/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The directory entry did not provide a stable public API route. Homepage check only until the API docs are confirmed."
+    },
+    {
+      "id": 10,
+      "name": "GoTiny",
+      "category": "utilities",
+      "endpoint": "https://gotiny.cc/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The service supports URL shortening, but the exact API route and request method should be confirmed from provider documentation."
+    },
+    {
+      "id": 11,
+      "name": "High Valyrian Translators",
+      "category": "language",
+      "endpoint": "https://api.dothraki.org/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_root",
+      "notes": "Service root only; confirm current dictionary/translation route before treating this as an API health check."
+    },
+    {
+      "id": 12,
+      "name": "jsDelivr",
+      "category": "development",
+      "endpoint": "https://data.jsdelivr.com/v1/package/npm/lodash",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Returns package metadata and versions from jsDelivr."
+    },
+    {
+      "id": 13,
+      "name": "Movie Quote",
+      "category": "entertainment",
+      "endpoint": "https://api.quotable.io/quotes?limit=1",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "This is a public quote API suitable for a health check; confirm that the directory's Movie Quote entry refers to this provider before using it as an exact match."
+    },
+    {
+      "id": 14,
+      "name": "Passwordinator",
+      "category": "utilities",
+      "endpoint": "https://passwordinator.herokuapp.com/",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "service_root",
+      "notes": "Service root; confirm the provider's current endpoint and usage policy before repeated checks."
+    },
+    {
+      "id": 15,
+      "name": "Quotable",
+      "category": "entertainment",
+      "endpoint": "https://api.quotable.io/quotes?limit=1",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Public quote endpoint; service availability can change."
+    },
+    {
+      "id": 16,
+      "name": "Remote Calc",
+      "category": "utilities",
+      "endpoint": "https://api.mathjs.org/v4/?expr=2%2B2",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Public math evaluation endpoint used as a no-key calculation health check; confirm whether this is the same provider as the directory's Remote Calc listing."
+    },
+    {
+      "id": 17,
+      "name": "SLF",
+      "category": "geography",
+      "endpoint": "https://www.suche-postleitzahl.org/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "German geographic database listing; exact public API route was not available in the supplied description. Homepage check only."
+    },
+    {
+      "id": 18,
+      "name": "The Deploy Log",
+      "category": "development",
+      "endpoint": "https://thedeploylog.com/",
+      "method": "GET",
+      "auth": "none_listed",
+      "https": true,
+      "endpoint_type": "service_homepage",
+      "notes": "The directory describes JSON/CSV data but did not provide a stable feed URL. Homepage check only until a feed endpoint is confirmed."
+    },
+    {
+      "id": 19,
+      "name": "TWZRD Agent Intel",
+      "category": "blockchain",
+      "endpoint": "https://intel.twzrd.xyz/",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api",
+      "notes": "Public service root. Some individual endpoints are paid or may return payment-required responses; this root is used for basic availability only."
+    },
+    {
+      "id": 20,
+      "name": "1pt",
+      "category": "utilities",
+      "endpoint": "https://csclub.uwaterloo.ca/~phthakka/1pt-express",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "endpoint_type": "api_root",
+      "notes": "Public URL-shortener API root. Creating a short URL uses POST /addURL; do not send test writes during a simple health check."
+    },
+    {
+      "id": 21,
+      "name": "Open-Meteo",
+      "category": "weather",
+      "endpoint": "https://api.open-meteo.com/v1/forecast?latitude=19.07&longitude=72.87&current=temperature_2m",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Weather forecast; no API key for non-commercial use."
+    },
+    {
+      "id": 22,
+      "name": "REST Countries",
+      "category": "geography",
+      "endpoint": "https://restcountries.com/v3.1/name/india",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Country details including population, currencies and languages."
+    },
+    {
+      "id": 23,
+      "name": "Frankfurter",
+      "category": "currency",
+      "endpoint": "https://api.frankfurter.dev/v1/latest?base=USD",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Reference exchange rates; public endpoint."
+    },
+    {
+      "id": 24,
+      "name": "ipify",
+      "category": "network",
+      "endpoint": "https://api.ipify.org?format=json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns the caller's public IP address."
+    },
+    {
+      "id": 25,
+      "name": "JSONPlaceholder",
+      "category": "development",
+      "endpoint": "https://jsonplaceholder.typicode.com/posts/1",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Fake REST API for testing and prototyping."
+    },
+    {
+      "id": 26,
+      "name": "HTTPBin",
+      "category": "development",
+      "endpoint": "https://httpbin.org/get",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "HTTP request and response testing service."
+    },
+    {
+      "id": 27,
+      "name": "Postman Echo",
+      "category": "development",
+      "endpoint": "https://postman-echo.com/get",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Echoes request details for API testing."
+    },
+    {
+      "id": 28,
+      "name": "GitHub REST API",
+      "category": "development",
+      "endpoint": "https://api.github.com",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Public endpoints work without a token, subject to unauthenticated rate limits."
+    },
+    {
+      "id": 29,
+      "name": "Hacker News Firebase API",
+      "category": "news",
+      "endpoint": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns IDs of current top stories."
+    },
+    {
+      "id": 30,
+      "name": "PokéAPI",
+      "category": "games",
+      "endpoint": "https://pokeapi.co/api/v2/pokemon/ditto",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Pokémon game data."
+    },
+    {
+      "id": 31,
+      "name": "The Rick and Morty API",
+      "category": "entertainment",
+      "endpoint": "https://rickandmortyapi.com/api/character/1",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Character, location and episode data."
+    },
+    {
+      "id": 32,
+      "name": "Open Trivia Database",
+      "category": "entertainment",
+      "endpoint": "https://opentdb.com/api.php?amount=1&type=multiple",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns trivia questions; response may contain HTML entities."
+    },
+    {
+      "id": 33,
+      "name": "JokeAPI",
+      "category": "entertainment",
+      "endpoint": "https://v2.jokeapi.dev/joke/Any?safe-mode",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Random joke endpoint with safe-mode filtering."
+    },
+    {
+      "id": 34,
+      "name": "Advice Slip",
+      "category": "entertainment",
+      "endpoint": "https://api.adviceslip.com/advice",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns a random advice slip."
+    },
+    {
+      "id": 35,
+      "name": "Numbers API",
+      "category": "entertainment",
+      "endpoint": "https://numbersapi.com/42?json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns trivia about a number."
+    },
+    {
+      "id": 36,
+      "name": "Datamuse",
+      "category": "language",
+      "endpoint": "https://api.datamuse.com/words?ml=ocean&max=5",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Word-finding API for meanings, rhymes and related terms."
+    },
+    {
+      "id": 37,
+      "name": "Open Library",
+      "category": "books",
+      "endpoint": "https://openlibrary.org/search.json?q=python",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Searches an open book catalogue."
+    },
+    {
+      "id": 38,
+      "name": "Gutendex",
+      "category": "books",
+      "endpoint": "https://gutendex.com/books/?search=python",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Search API for Project Gutenberg books."
+    },
+    {
+      "id": 39,
+      "name": "Wikipedia REST API",
+      "category": "knowledge",
+      "endpoint": "https://en.wikipedia.org/api/rest_v1/page/summary/Python_(programming_language)",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns a summary for a Wikipedia page; follow Wikimedia request policies."
+    },
+    {
+      "id": 40,
+      "name": "Nager.Date",
+      "category": "calendar",
+      "endpoint": "https://date.nager.at/api/v3/AvailableCountries",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Lists countries supported by the public-holidays API."
+    },
+    {
+      "id": 41,
+      "name": "USGS Earthquakes",
+      "category": "science",
+      "endpoint": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Recent earthquake feed in GeoJSON format."
+    },
+    {
+      "id": 42,
+      "name": "Sunrise-Sunset",
+      "category": "weather",
+      "endpoint": "https://api.sunrise-sunset.org/json?lat=19.07&lng=72.87&formatted=0",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Sunrise and sunset times for the supplied coordinates."
+    },
+    {
+      "id": 43,
+      "name": "SpaceX API",
+      "category": "science",
+      "endpoint": "https://api.spacexdata.com/v4/launches/latest",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Latest SpaceX launch information; community-maintained API."
+    },
+    {
+      "id": 44,
+      "name": "The Space Devs Launch Library 2",
+      "category": "science",
+      "endpoint": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=3",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Unauthenticated access is rate-limited; use a conservative request rate."
+    },
+    {
+      "id": 45,
+      "name": "CoinPaprika",
+      "category": "finance",
+      "endpoint": "https://api.coinpaprika.com/v1/tickers/btc-bitcoin",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Public cryptocurrency ticker data; subject to provider limits."
+    },
+    {
+      "id": 46,
+      "name": "Apple iTunes Search",
+      "category": "media",
+      "endpoint": "https://itunes.apple.com/search?term=daft+punk&entity=album&limit=3",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Searches Apple's public media catalogue."
+    },
+    {
+      "id": 47,
+      "name": "npm Registry",
+      "category": "development",
+      "endpoint": "https://registry.npmjs.org/express",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns public package metadata for an npm package."
+    },
+    {
+      "id": 48,
+      "name": "PyPI JSON API",
+      "category": "development",
+      "endpoint": "https://pypi.org/pypi/requests/json",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Returns public Python package metadata."
+    },
+    {
+      "id": 49,
+      "name": "Stack Exchange API",
+      "category": "development",
+      "endpoint": "https://api.stackexchange.com/2.3/sites?pagesize=1",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Public API; observe quota and backoff information in responses."
+    },
+    {
+      "id": 50,
+      "name": "Zippopotam.us",
+      "category": "geography",
+      "endpoint": "https://api.zippopotam.us/us/90210",
+      "method": "GET",
+      "auth": "none",
+      "https": true,
+      "notes": "Postal-code lookup; this example uses a US ZIP code."
+    }
+  ]
+}
