@@ -10,3 +10,5 @@ router = APIRouter(prefix="/checks", tags=["Checks"])
 @router.get("/")
 def get_checks(db: Session = Depends(get_db)):
     return db.query(APICheckResult).all()
+
+

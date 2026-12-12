@@ -11,7 +11,7 @@ REQUEST_TIMEOUT = 15
 
 def get_api_urls_config_obj():
 
-    config_path = Path(__file__).with_name("public_api_urls.json")
+    config_path = Path("api-health-monitor").with_name("public_api_urls.json")
 
     with config_path.open(mode="r", encoding="utf-8") as json_file:
         return json.load(json_file)
@@ -50,7 +50,7 @@ async def fetch_response(session, api_obj, semaphore):
                     "endpoint": api_url,
                     "response_status": response.status,
                     "response_type": response.headers.get("Content-Type"),
-                    "response_body": response_body,
+                    # "response_body": response_body,
                     "response_time_ms": round((end_time - start_time) * 1000, 2),
                     "is_healthy": 200 <= response.status < 400,
                     "error": None,
@@ -102,30 +102,29 @@ async def get_api_responses_obj_list(api_obj_list: list) -> list:
     return [task.result() for task in tasks]
 
 
-async def main():
+# async def main():
 
-    api_urls_config_obj = get_api_urls_config_obj()
+#     api_urls_config_obj = get_api_urls_config_obj()
 
-    api_obj_list = get_api_obj_list(api_urls_config_obj)
+#     api_obj_list = get_api_obj_list(api_urls_config_obj)
 
-    fetch_all_api_start_time = time.perf_counter()
+#     # fetch_all_api_start_time = time.perf_counter()
 
-    api_responses_obj_list = await get_api_responses_obj_list(api_obj_list)
+#     api_responses_obj_list = await get_api_responses_obj_list(api_obj_list)
 
-    fetch_all_api_end_time = time.perf_counter()
+    # fetch_all_api_end_time = time.perf_counter()
 
-    healthy_count = sum(1 for result in api_responses_obj_list if result["is_healthy"])
+    # healthy_count = sum(1 for result in api_responses_obj_list if result["is_healthy"])
 
-    print(f"\nTotal APIs: {len(api_responses_obj_list)}")
-    print(f"Healthy APIs: {healthy_count}")
-    print(f"Unhealthy APIs: {len(api_responses_obj_list) - healthy_count}")
+    # print(f"\nTotal APIs: {len(api_responses_obj_list)}")
+    # print(f"Healthy APIs: {healthy_count}")
+    # print(f"Unhealthy APIs: {len(api_responses_obj_list) - healthy_count}")
 
-    print(
-        f"Overall fetch took: {(fetch_all_api_end_time - fetch_all_api_start_time):.2f} seconds"
-    )
+    # print(
+    #     f"Overall fetch took: {(fetch_all_api_end_time - fetch_all_api_start_time):.2f} seconds"
+    # )
 
     # print(json.dumps(api_responses_obj_list, indent=4))
 
 
-if __name__ == "__main__":
-    asyncio.run(main())
+# asyncio.run(main())
