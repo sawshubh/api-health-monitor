@@ -1,8 +1,10 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.responses import JSONResponse
+from fastapi import Depends
+from sqlalchemy.orm import Session
 
 from app.schemas import APICheckResultResponse
-from app.database import Base, engine
+from app.database import Base, engine, get_db
 from app import models
 from app.routes.checks import router as checks_router
 from app.services.health_checker import (
@@ -31,22 +33,27 @@ async def app_health_check():
     }
 
 @app.get("/api-health-check", response_model=list[APICheckResultResponse])
-async def api_health_check():
+async def api_health_check(db: Session = Depends(get_db)):
 
-    api_urls_config_obj = get_api_urls_config_obj()
-    api_obj_list = get_api_obj_list(api_urls_config_obj)
-    api_health_check_result_list = await get_api_responses_obj_list(api_obj_list)
+    try:
 
-    # update result into db
+        api_urls_config_obj = get_api_urls_config_obj()
+        api_obj_list = get_api_obj_list(api_urls_config_obj)
+        api_health_check_result_list = await get_api_responses_obj_list(api_obj_list)
 
-    db_resp_obj = DBInterface().save_all_recs(
-        api_result_obj_list=api_health_check_result_list
-    )
+        # update result into db
+        db_resp_obj = DBInterface().create_records(
+            api_result_obj_list=api_health_check_result_list,
+            db=db,
+        )
 
-    if not db_resp_obj["is_saved"]:
-        return JSONResponse() # need to return error response
+        if not db_resp_obj["is_saved"]:
+            return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_206_PARTIAL_CONTENT}) # need to return error response
 
-    # call data from db
+        # call data from db
+        return JSONResponse({"status": "success", "data_list": "", "status_code": status.HTTP_200_OK})
 
+    except Exception as e:
 
-    return JSONResponse(api_health_check_result_list)
+        print(str(e))
+        return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT})
