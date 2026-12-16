@@ -1,15 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Health Monitor Dashboard</title>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="{{ request.url_for('static', path='/app.js') }}"></script>
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Health Monitor</title>
+    <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-    <h1>This is dashboard page</h1>
-    <button id="fetch-health-data" onclick="fetchHealthData()">Fetch</button>
+    <div class="container">
+        <header>
+            <div>
+                <h1>API Health Monitor</h1>
+                <p class="subtitle">Last updated: <span id="last-updated">—</span></p>
+            </div>
+            <button id="run-checks-btn" class="btn">Run Health Check</button>
+        </header>
+
+        <section class="summary-grid">
+            <div class="card">
+                <div class="card-label">Total APIs</div>
+                <div id="total-count" class="card-value">0</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Healthy</div>
+                <div id="healthy-count" class="card-value healthy">0</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Unhealthy</div>
+                <div id="unhealthy-count" class="card-value unhealthy">0</div>
+            </div>
+        </section>
+
+        <section class="controls">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="healthy">Healthy</button>
+                <button class="filter-btn" data-filter="unhealthy">Unhealthy</button>
+            </div>
+            <input type="text" id="search-input" class="search-input" placeholder="Search by API name or URL..." />
+        </section>
+
+        <section class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Endpoint</th>
+                        <th>Status</th>
+                        <th>HTTP Code</th>
+                        <th>Latency (ms)</th>
+                        <th>Error</th>
+                        <th>Checked At</th>
+                    </tr>
+                </thead>
+                <tbody id="checks-table-body">
+                    <tr>
+                        <td colspan="7" class="empty-state">Loading health checks...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/static/app.js"></script>
 </body>
 </html>

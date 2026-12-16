@@ -28,3 +28,20 @@ class APICheckResult(Base):
         nullable=False,
     )
 
+
+class CheckRuns(Base):
+
+    __tablename__ = 'check_runs'
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    run_uuid: Mapped[UUID] = mapped_column(UUID, nullable=False)
+    total_apis: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    healthy_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    unhealthy_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    duration_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
+
+    checked_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )

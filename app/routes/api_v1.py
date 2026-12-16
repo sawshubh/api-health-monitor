@@ -1,8 +1,7 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+from fastapi import APIRouter
 
-from app.database import get_db
-from app.models import APICheckResult
-
+from app.routes.checks import router as checks_router
 
 router = APIRouter(prefix="/api/v1")
+
+router.include_router(checks_router)

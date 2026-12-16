@@ -10,7 +10,7 @@ from sqlalchemy import select
 from app.schemas import APICheckResultResponse
 from app.database import Base, engine, get_db
 from app.models import APICheckResult
-from app.routes.checks import router as checks_router
+from app.routes.api_v1 import router as api_v1_router
 from app.services.health_checker import (
     get_api_urls_config_obj,
     get_api_obj_list,
@@ -27,7 +27,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(checks_router)
+
+app.include_router(api_v1_router)
 
 templates = Jinja2Templates(directory="app/templates")
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
@@ -39,7 +40,7 @@ async def app_health_check():
         "application": "API Health Monitor",
     }
 
-@app.get("/dashboard", response_model=dict, status_code=200)
+@app.get("/", response_model=dict, status_code=200)
 def dashboard(request: Request, db: Session = Depends(get_db)):
 
     api_health_obj_list = get_api_health_obj_list(db)
