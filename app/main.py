@@ -49,31 +49,31 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
             request, "dashboard.html", {"api_healths": api_health_obj_list}
         )
 
-@app.get("/api-health-check", response_model=list[APICheckResultResponse])
-async def api_health_check(db: Session = Depends(get_db)):
+# @app.get("/api-health-check", response_model=list[APICheckResultResponse])
+# async def api_health_check(db: Session = Depends(get_db)):
 
-    try:
+#     try:
 
-        api_urls_config_obj = get_api_urls_config_obj()
-        api_obj_list = get_api_obj_list(api_urls_config_obj)
-        api_health_check_result_list = await get_api_responses_obj_list(api_obj_list)
+#         api_urls_config_obj = get_api_urls_config_obj()
+#         api_obj_list = get_api_obj_list(api_urls_config_obj)
+#         api_health_check_result_list = await get_api_responses_obj_list(api_obj_list)
 
-        # update result into db
-        db_resp_obj = DBInterface().create_records(
-            api_result_obj_list=api_health_check_result_list,
-            db=db,
-        )
+#         # update result into db
+#         db_resp_obj = DBInterface().create_records(
+#             api_result_obj_list=api_health_check_result_list,
+#             db=db,
+#         )
 
-        if not db_resp_obj["is_saved"]:
-            return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_206_PARTIAL_CONTENT}) # need to return error response
+#         if not db_resp_obj["is_saved"]:
+#             return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_206_PARTIAL_CONTENT}) # need to return error response
 
-        # call data from db
-        return JSONResponse({"status": "success", "data_list": "", "status_code": status.HTTP_200_OK})
+#         # call data from db
+#         return JSONResponse({"status": "success", "data_list": "", "status_code": status.HTTP_200_OK})
 
-    except Exception as e:
+#     except Exception as e:
 
-        print(str(e))
-        return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT})
+#         print(str(e))
+#         return JSONResponse({"status": "error", "data_list": "", "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT})
 
 
 def get_api_health_obj_list(db):
