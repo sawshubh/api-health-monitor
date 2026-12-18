@@ -1,10 +1,4 @@
-import uuid
 import traceback
-
-from fastapi import Depends
-from sqlalchemy.orm import Session
-
-
 from app.models import APICheckResult, CheckRuns
 
 
