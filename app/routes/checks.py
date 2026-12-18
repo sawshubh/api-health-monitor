@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 
 from app.database import get_db
-from app.models import APICheckResult
+from app.models import APICheckResult, CheckRuns
 from app.services.health_checker import (
     get_api_urls_config_obj,
     get_api_obj_list,
@@ -21,8 +21,13 @@ router = APIRouter(prefix="/checks", tags=["Checks"])
 
 @router.get("/")
 def get_checks(db: Session = Depends(get_db)):
-    stmt = select(APICheckResult).order_by(APICheckResult.checked_at.desc())
+
+    latest_run_stmt = select(CheckRuns.run_uuid).order_by(CheckRuns.checked_at.desc())
+    run_uuid = db.scalars(latest_run_stmt).first()
+
+    stmt = select(APICheckResult).where(APICheckResult.uuid==run_uuid).order_by(APICheckResult.name.asc())
     health_obj_list = db.scalars(stmt).all()
+
     return health_obj_list
 
 @router.post("/run")
@@ -50,9 +55,6 @@ async def run_health_checks(db: Session = Depends(get_db)):
             'unhealthy_count': unhealthy_count,
             'total_apis': total_apis,
         }
-
-        print(f"api check result: {api_health_check_result_list}")
-        print(f"run obj: {run_obj}")
 
         db_obj = DBInterface()
 
