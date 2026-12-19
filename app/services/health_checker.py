@@ -4,10 +4,15 @@ import json
 import time
 
 from pathlib import Path
+from app.config import Settings
+
 
 CONCURRENT_REQUEST_LIMIT = 10
 REQUEST_TIMEOUT = 15
 
+class HealthChecker:
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
 
 def get_api_urls_config_obj():
 
@@ -100,31 +105,3 @@ async def get_api_responses_obj_list(api_obj_list: list) -> list:
                 tasks.append(task)
 
     return [task.result() for task in tasks]
-
-
-# async def main():
-
-#     api_urls_config_obj = get_api_urls_config_obj()
-
-#     api_obj_list = get_api_obj_list(api_urls_config_obj)
-
-#     # fetch_all_api_start_time = time.perf_counter()
-
-#     api_responses_obj_list = await get_api_responses_obj_list(api_obj_list)
-
-    # fetch_all_api_end_time = time.perf_counter()
-
-    # healthy_count = sum(1 for result in api_responses_obj_list if result["is_healthy"])
-
-    # print(f"\nTotal APIs: {len(api_responses_obj_list)}")
-    # print(f"Healthy APIs: {healthy_count}")
-    # print(f"Unhealthy APIs: {len(api_responses_obj_list) - healthy_count}")
-
-    # print(
-    #     f"Overall fetch took: {(fetch_all_api_end_time - fetch_all_api_start_time):.2f} seconds"
-    # )
-
-    # print(json.dumps(api_responses_obj_list, indent=4))
-
-
-# asyncio.run(main())
